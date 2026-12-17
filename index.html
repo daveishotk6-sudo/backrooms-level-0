@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'>
+<title>Backrooms - Level 0</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Georgia,serif;color:#e8dc8a;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block}
+#ov{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;background:rgba(12,9,0,.9);text-align:center;cursor:pointer;padding:20px}
+#ov h1{font-size:clamp(28px,6vw,58px);font-weight:normal;letter-spacing:.14em;margin:0}
+#ov h2{font-size:clamp(12px,2.6vw,20px);font-weight:normal;opacity:.65;margin:6px 0 26px;letter-spacing:.35em}
+#ov .in{margin:auto;max-width:560px}
+#ov p{max-width:560px;font-size:15px;line-height:1.6;opacity:.85;margin:6px auto}
+#ov p.sm{font-size:13px;opacity:.65}
+#ov b{color:#fff3b0}
+#go{display:inline-block;margin-top:26px;cursor:pointer;padding:12px 30px;border:1px solid #e8dc8a;letter-spacing:.25em;font-size:14px}
+#sbb{display:inline-block;margin:12px 0 0 10px;cursor:pointer;padding:12px 30px;border:1px solid rgba(232,220,138,.55);letter-spacing:.25em;font-size:14px;opacity:.85}
+#sbm{position:fixed;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(12,9,0,.94);text-align:center;padding:20px;overflow-y:auto}
+#sbm h1{font-size:clamp(26px,5vw,48px);font-weight:normal;letter-spacing:.2em;margin:0 0 6px}
+#sbm p{font-size:13px;opacity:.6;letter-spacing:.15em;margin:0 0 20px}
+#sbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:min(680px,100%)}
+#sbm .lb{border:1px solid rgba(232,220,138,.55);padding:12px 8px;cursor:pointer;letter-spacing:.15em;font-size:14px;background:rgba(0,0,0,.25)}
+#sbm .lb i{display:block;font-style:normal;font-size:10px;opacity:.6;margin-top:4px;letter-spacing:.2em}
+#sbm .lb:hover{background:rgba(232,220,138,.12)}
+#sbq{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#sbq div{border:1px solid #ff5a4a;color:#ff8a7a;padding:10px 22px;cursor:pointer;letter-spacing:.2em;font-size:13px}
+#sbq div.k{border-color:rgba(232,220,138,.55);color:#e8dc8a}
+#lvb{position:fixed;right:64px;top:14px;z-index:4;display:none;height:40px;padding:0 12px;border:1px solid rgba(232,220,138,.6);border-radius:6px;line-height:40px;font-size:12px;letter-spacing:.15em;background:rgba(0,0,0,.35);cursor:pointer}
+#hud{position:fixed;left:14px;bottom:12px;font-size:13px;opacity:.75;text-shadow:0 0 6px #000;letter-spacing:.12em;pointer-events:none;z-index:2}
+#san{position:fixed;left:14px;top:14px;z-index:2;font-size:12px;letter-spacing:.2em;pointer-events:none}
+#bar{width:170px;height:9px;border:1px solid rgba(232,220,138,.7);margin-top:5px}
+#fill{height:100%;width:100%;background:#9ad25a}
+#aw{margin-top:7px;opacity:.7}
+#msg{position:fixed;left:0;right:0;bottom:16%;text-align:center;font-size:15px;letter-spacing:.3em;text-shadow:0 0 6px #000,0 0 14px rgba(0,0,0,.8);z-index:2;opacity:0;transition:opacity .4s;pointer-events:none}
+#use{position:fixed;left:50%;bottom:26%;transform:translateX(-50%);z-index:4;display:none;padding:10px 22px;border:1px solid #ff5a4a;color:#ff8a7a;letter-spacing:.25em;font-size:14px;background:rgba(20,0,0,.6);cursor:pointer}
+#flb{position:fixed;right:18px;bottom:22%;z-index:4;display:none;padding:12px 16px;border:1px solid #cfd6e0;color:#e6ecf2;letter-spacing:.2em;font-size:13px;background:rgba(0,0,0,.5);border-radius:6px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:8;transition:opacity .35s}
+#card{position:fixed;left:0;right:0;top:28%;text-align:center;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s;text-shadow:0 0 18px rgba(0,0,0,.8)}
+#card b{display:block;font-size:clamp(30px,6vw,58px);font-weight:normal;letter-spacing:.22em}
+#card i{display:block;font-style:normal;font-size:clamp(11px,2vw,15px);letter-spacing:.5em;opacity:.7;margin-top:8px}
+#mask{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;background:radial-gradient(ellipse 78% 72% at 50% 46%,transparent 64%,rgba(10,10,8,.5) 82%,rgba(0,0,0,.9) 100%)}
+#set{margin:20px auto 0;display:grid;grid-template-columns:auto 170px;gap:9px 16px;align-items:center;font-size:12px;letter-spacing:.14em;text-align:left;cursor:default;width:max-content;max-width:100%}
+#set input[type=range]{width:170px;accent-color:#e8dc8a}
+#set button{background:rgba(0,0,0,.25);border:1px solid rgba(232,220,138,.55);color:#e8dc8a;font:inherit;padding:6px 8px;letter-spacing:.15em;cursor:pointer}
+#san .row{display:flex;justify-content:space-between;width:172px}
+#pz{position:fixed;right:14px;top:14px;z-index:4;display:none;width:40px;height:40px;border:1px solid rgba(232,220,138,.6);border-radius:6px;text-align:center;line-height:40px;font-size:14px;background:rgba(0,0,0,.35)}
+#red{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(190,0,0,.65))}
+#sc{position:fixed;inset:0;display:none;z-index:9;pointer-events:none}
+#dot{position:fixed;left:50%;top:50%;width:4px;height:4px;margin:-2px;background:#fff;opacity:.3;border-radius:50%;pointer-events:none}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6))}
+#js{position:fixed;display:none;width:100px;height:100px;margin:-50px 0 0 -50px;border:2px solid rgba(255,255,255,.3);border-radius:50%;pointer-events:none;z-index:3}
+#js i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:rgba(255,255,255,.3)}
+</style>
+<script type='importmap'>{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id='ov'><div class='in'><h1>THE BACKROOMS</h1><h2>LEVEL 0 &middot; THE LOBBY</h2><p>You noclipped out of reality in a hazmat suit. Endless yellow rooms, humming lights, damp carpet. Nobody is coming.</p>
+<p class='sm'>Sanity drains over time; drink almond water to restore it. Bacteria knock to lure you and hunt anything they see or hear.<br>Rare doors spawn on random walls each run, each leading somewhere else: <b>!</b> Run For Your Life &middot; <b>6</b> Lights Out &middot; <b>1</b> Habitable Zone &middot; <b>2</b> Pipe Dreams &middot; <b>4</b> Abandoned Office &middot; <b>37</b> the Poolrooms &middot; <b>FUN</b> =) &middot; <b>3</b> Electrical Station &middot; <b>5</b> Terror Hotel &middot; <b>8</b> Cave Systems &middot; <b>96</b> Downtown Diner &middot; <b>94</b> Motion<br>Doors glow with a coloured ceiling light. In each level, find the white door to get back to the Lobby. Never eat the cake.</p>
+<p class='sm'>WASD move &middot; Mouse look &middot; Shift sprint &middot; E use &middot; F flashlight &middot; V camera &middot; Esc pause<br>Touch: left thumb move, right thumb look</p>
+<div id='set'><span>LOOK SPEED</span><input id='s_sens' type='range' min='.3' max='2.5' step='.05'><span>VOLUME</span><input id='s_vol' type='range' min='0' max='1' step='.05'><span>GRAPHICS</span><button id='s_q'>HIGH</button><span>CAMERA</span><button id='s_v'>FIRST PERSON</button></div>
+<div id='go'>CLICK TO ENTER</div><div id='sbb'>SANDBOX</div></div></div>
+<div id='sbm'><h1>SANDBOX</h1><p>NO SANITY LOSS &middot; MONSTERS OPTIONAL &middot; PRESS M OR TAP LEVELS TO COME BACK HERE</p><div id='sbg'></div><div id='sbq'><div class='k' id='sbe'>MONSTERS: OFF</div><div class='k' id='sbr'>RESUME</div><div id='sbx'>EXIT SANDBOX</div></div></div><div id='lvb'>LEVELS</div>
+<div id='hud'>LEVEL 0 - 0 m</div><div id='san'><div class='row'><span>SANITY</span><span id='sv'>100</span></div><div id='bar'><div id='fill'></div></div><div id='aw'>ALMOND WATER 0</div></div><div id='msg'></div><div id='use'></div><div id='flb'>LIGHT</div><div id='pz'>II</div><div id='mask'></div><div id='fade'></div><div id='card'><b></b><i></i></div><div id='dot'></div><div id='vig'></div><div id='red'></div><canvas id='sc'></canvas><div id='js'><i></i></div>
+<script type='module' src='game.js'></script></body></html>
