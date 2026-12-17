@@ -1,2 +1,3 @@
-# backrooms-level-0
-Browser Backrooms Level 0 horror game (Three.js)
+# Backrooms Level 0
+
+Browser horror game. Play at https://backrooms-level-0-jade.vercel.app/
